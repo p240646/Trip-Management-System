@@ -1,0 +1,35 @@
+Reflection Video Script / Answers
+
+2.1 Why did you choose this particular LLM to increase productivity of writing code?
+"We used an advanced LLM agent because of its fast context understanding. Since our project was already modeled with UML class and activity diagrams in Task 1 and 2, the LLM was able to read these diagrams and instantly generate the exact Java Domain Models (like TripProposal and Registration). Additionally, writing Java Swing boilerplate code for GUI layouts (like GridLayouts and JPanels) is very time-consuming, and the LLM generated these screens accurately within seconds, saving us hours of manual typing."
+
+2.2 What was good and bad in this LLM-assisted approach?
+Good:
+1. Rapid Prototyping: It generated a fully working GUI in minutes, letting us focus on the flow rather than syntax.
+2. Direct UML Translation: It accurately translated our class diagram attributes into Java classes and enums.
+3. Error Handling: It proactively added user-friendly error dialogs for invalid inputs (e.g., NumberFormatExceptions).
+
+Bad:
+1. Lack of Complex Layouts: The default layouts it used were simple (GridLayout/FlowLayout). Creating a truly highly-polished GUI still required manual adjustments.
+2. In-Memory Data: It defaulted to using Lists for storage instead of a real database, meaning data is lost when the app closes (though acceptable for a prototype).
+3. Context Limitations: Sometimes it needed explicit reminders about what specific use-case logic we defined in our Activity diagrams.
+
+2.3 Ask your LLM: "Recommend the best design patterns for my project"
+(The LLM recommended: Model-View-Controller (MVC) Pattern, Singleton Pattern for Services, and State Pattern for TripProposal status.)
+"We agreed with these suggestions. We already separated our code into `models`, `services`, and `gui` which naturally follows the MVC philosophy. The State pattern makes perfect sense since a Trip has 9 distinct states as per our state machine diagram."
+
+2.4 Interrogate and understand why these patterns
+Pattern 1: MVC (Model-View-Controller)
+1. Problem it solves: It separates the Swing GUI code from the business logic and data, preventing spaghetti code.
+2. Would it work without it? Yes, we could put all logic inside button click listeners, but it would be impossible to maintain.
+3. Limitation: It adds structural complexity for very small applications where a single script might suffice.
+
+Pattern 2: Singleton (for AuthService & TripService)
+1. Problem it solves: Ensures only one instance of our user session and trip lists exists across different GUI frames.
+2. Would it work without it? Yes, but we would have to pass the service objects around to every single GUI frame manually (which is what we did in the prototype via constructors, but Singleton would make it cleaner globally).
+3. Limitation: Makes unit testing slightly harder because of global state.
+
+Pattern 3: State Pattern
+1. Problem it solves: Manages the complex transitions of `TripProposal` from DRAFT to COMPLETED cleanly without massive if-else blocks.
+2. Would it work without it? Yes, using a simple Enum and switch statements, but it violates the Open-Closed principle if we add more states.
+3. Limitation: Creates many small classes (one for each state), which can clutter the project structure.

@@ -1,0 +1,29 @@
+# Java
+*.class
+*.log
+*.ctxt
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# IDEs
+.project
+.classpath
+.settings/
+.idea/
+*.iml
+*.iws
+.vscode/
+
+# Build
+bin/
+out/
+build/
+target/
+
+# OS
+Thumbs.db
+.DS_Store

@@ -1,0 +1,829 @@
+ 
+ 
+Trip  Management  System
+ Section  B    Group  Members  Talha  Shahid   |   24p-0646  Ibrahim  Fakhir   |   24p-0600   SDA -  Task  1  
+
+ 
+ System  Scope  The  Trip  Management  System  will  handle  the  following  main  areas  of  functionality:  ●  Trip  proposal  and  planning  by  teachers  and  authorized  staff  ●  Multi-level  approval  process  involving  the  Head  of  Department  and  Admin  ●  Student  self-registration  for  available  approved  trips  ●  Digital  upload  and  verification  of  consent  forms  and  other  documents  ●  Fee  viewing  and  payment  status  tracking  by  admin  ●  Vehicle  and  driver  assignment  by  admin  ●  Automated  notifications  via  in-app  alerts,  email  and  SMS  ●  Report  generation  for  attendance,  payments  and  trip  summaries  ●  Archiving  of  all  completed  trip  records  for  future  reference   
+1.2   Major  Stakeholders  Students   are  the  most  frequent  end  users.  They  register  for  trips,  upload  documents,  pay  fees  and  submit  
+feedback
+ 
+after
+ 
+trips.
+ Teachers  /  Faculty   propose  and  manage  trips.  They  approve  student  registrations,  verify  documents  and  submit  
+post-trip
+ 
+reports.
+ Administrative  Staff   oversee  the  full  process.  They  approve  trips,  assign  vehicles  and  drivers,  manage  budgets  
+and
+ 
+generate
+ 
+system-level
+ 
+reports.
+ Head  of  Department  (HOD)   reviews  and  approves  trip  proposals  from  teachers  in  their  department  before  they  
+reach
+ 
+admin.
+ Trip  Coordinators   handle  operational  logistics  like  coordinating  with  drivers  and  making  sure  all  pre-trip  
+requirements
+ 
+are
+ 
+met.
+ Finance  Department   reviews  financial  summaries  and  payment  reports  generated  by  the  system.  Drivers  and  Transport  Staff   view  their  assigned  trips,  check  passenger  manifests  and  log  departure  and  return  
+times.
+ System  Administrator   manages  user  accounts,  access  permissions  and  general  technical  configuration  of  the  
+system.
+ 
+ 
+ 
+02   Functional  Requirements  
+2.1   Trip  Creation  and  Planning  FR-01   Authorized  teachers  and  staff  must  be  able  to  create  a  new  trip  by  providing  all  the  necessary  details  
+including
+ 
+destination,
+ 
+travel
+ 
+dates,
+ 
+purpose,
+ 
+cost
+ 
+per
+ 
+student
+ 
+and
+ 
+maximum
+ 
+number
+ 
+of
+ 
+seats
+ 
+available.
+ FR-02   The  teacher  who  created  a  trip  must  be  able  to  edit  any  of  its  details  or  cancel  it  entirely,  but  only  as  
+long
+ 
+as
+ 
+the
+ 
+trip
+ 
+has
+ 
+not
+ 
+yet
+ 
+started.
+ FR-03   The  system  must  display  all  trips  grouped  under  three  status  categories:  Upcoming,  Ongoing  and  
+Completed,
+ 
+so
+ 
+users
+ 
+can
+ 
+quickly
+ 
+find
+ 
+what
+ 
+they
+ 
+are
+ 
+looking
+ 
+for.
+ 
+FR-04   The  system  must  automatically  prevent  new  registrations  for  a  trip  once  the  maximum  seat  limit  set  by  
+the
+ 
+teacher
+ 
+has
+ 
+been
+ 
+reached.
+ 
+2.2   User  Management  FR-05   The  system  must  allow  students,  teachers  and  staff  to  create  their  own  accounts  by  registering  with  
+their
+ 
+university
+ 
+email
+ 
+address
+ 
+and
+ 
+selecting
+ 
+their
+ 
+role.
+ FR-06   The  system  must  provide  a  secure  login  and  logout  mechanism  and  maintain  separate  active  sessions  
+for
+ 
+each
+ 
+user.
+ FR-07   The  system  must  enforce  role-based  access  control  so  that  each  user  can  only  see  and  use  the  features  
+that
+ 
+are
+ 
+appropriate
+ 
+for
+ 
+their
+ 
+assigned
+ 
+role.
+ FR-08   Admin  must  have  the  ability  to  activate,  deactivate  or  permanently  delete  any  user  account  in  the  
+system.
+ 
+2.3  Payment  and  Finance  FR-09   Students  must  be  able  to  view  the  full  fee  details  for  any  trip  they  are  registered  for,  including  the  total  
+amount
+ 
+due
+ 
+and
+ 
+the
+ 
+payment
+ 
+deadline.
+ FR-10   Admin  must  be  able  to  update  the  payment  status  of  each  student  registration.  The  allowed  values  are  
+Paid,
+ 
+Partial
+ 
+and
+ 
+Pending.
+ FR-11   Whenever  a  payment  is  confirmed  as  Paid  or  Partial,  the  system  must  automatically  generate  a  receipt  
+that
+ 
+includes
+ 
+the
+ 
+student
+ 
+name,
+ 
+trip
+ 
+name,
+ 
+amount
+ 
+paid
+ 
+and
+ 
+date.
+ FR-12   Admin  and  finance  staff  must  be  able  to  produce  a  financial  summary  report  for  any  trip  or  date  range,  
+showing
+ 
+total
+ 
+amounts
+ 
+collected,
+ 
+pending
+ 
+and
+ 
+partially
+ 
+paid.
+ 
+2.4   Student  Registration  and  Approval  FR-13   Students  must  be  able  to  browse  all  available  trips  and  submit  a  registration  request  for  any  trip  they  
+wish
+ 
+to
+ 
+join.
+ FR-14   Teachers  and  authorized  staff  must  be  able  to  review  pending  registrations  and  either  approve  or  reject  
+each
+ 
+one,
+ 
+with
+ 
+the
+ 
+option
+ 
+to
+ 
+add
+ 
+a
+ 
+comment
+ 
+explaining
+ 
+the
+ 
+decision.
+ FR-15   Every  time  a  registration  status  changes  to  approved  or  rejected,  the  system  must  immediately  notify  
+the
+ 
+affected
+ 
+student
+ 
+so
+ 
+they
+ 
+are
+ 
+not
+ 
+left
+ 
+waiting
+ 
+for
+ 
+information.
+ FR-16   Teachers  and  admin  must  be  able  to  generate  and  view  a  complete  list  of  all  confirmed  participants  for  
+any
+ 
+given
+ 
+trip,
+ 
+and
+ 
+export
+ 
+it
+ 
+if
+ 
+needed.
+  
+2.5   Documents  and  Permissions  FR-17   During  trip  registration,  students  must  be  able  to  upload  required  documents  such  as  signed  consent  
+forms
+ 
+and
+ 
+medical
+ 
+clearance
+ 
+letters.
+ 
+Only
+ 
+PDF
+ 
+and
+ 
+image
+ 
+formats
+ 
+are
+ 
+accepted.
+ FR-18   A  student  registration  cannot  be  finalized  or  approved  until  a  teacher  or  admin  has  reviewed  and  
+marked
+ 
+all
+ 
+required
+ 
+documents
+ 
+as
+ 
+verified.
+ 
+2.6   Reporting  and  Record  Keeping  FR-19   Teachers  and  admin  must  be  able  to  generate  an  attendance  report  for  any  trip,  listing  the  names,  roll  
+numbers
+ 
+and
+ 
+departments
+ 
+of
+ 
+all
+ 
+confirmed
+ 
+participants.
+ FR-20   The  system  must  allow  authorized  users  to  export  any  report  or  trip  data  in  either  CSV  format  for  
+spreadsheet
+ 
+use
+ 
+or
+ 
+PDF
+ 
+format
+ 
+for
+ 
+printing
+ 
+and
+ 
+sharing.
+ FR-21   All  data  belonging  to  completed  trips  must  be  automatically  archived  in  read-only  mode  and  remain  
+searchable
+ 
+by
+ 
+admin
+ 
+at
+ 
+any
+ 
+time.
+ 
+FR-22   The  admin  dashboard  must  display  live  analytics  including  total  trips,  participation  rates,  payment  
+progress
+ 
+and
+ 
+other
+ 
+key
+ 
+metrics
+ 
+in
+ 
+a
+ 
+visual
+ 
+format.
+ 
+2.7   Communication  and  Notifications  FR-23   The  system  must  be  able  to  send  notifications  through  at  least  three  channels:  in-app  alerts,  email  and  
+SMS,
+ 
+so
+ 
+users
+ 
+receive
+ 
+updates
+ 
+through
+ 
+whichever
+ 
+method
+ 
+suits
+ 
+them.
+ FR-24   Teachers  must  be  able  to  post  written  announcements  linked  to  any  of  their  trips,  and  all  registered  
+students
+ 
+for
+ 
+that
+ 
+trip
+ 
+should
+ 
+receive
+ 
+those
+ 
+announcements
+ 
+automatically.
+  
+ 
+ 
+ 
+03   Non-Functional  Requirements  
+3.1   Performance  NFR-01   Every  page  or  user  action  must  produce  a  visible  response  within  2  seconds  under  normal  usage  
+conditions.
+ NFR-02   The  system  must  support  at  least  1,000  users  accessing  it  simultaneously  without  any  slowdown  or  
+failure.
+  
+3.2   Security  NFR-03   User  passwords  must  never  be  stored  in  plain  text.  They  must  be  hashed  using  a  strong  algorithm  such  
+as
+ 
+bcrypt
+ 
+before
+ 
+being
+ 
+saved
+ 
+to
+ 
+the
+ 
+database.
+ NFR-04   All  data  between  the  user  browser  and  the  server  must  travel  over  an  encrypted  HTTPS  connection  
+using
+ 
+TLS
+ 
+1.2
+ 
+or
+ 
+higher.
+ NFR-05   Before  any  action  is  performed,  the  system  must  verify  the  user  has  the  necessary  permissions.  
+Unauthorized
+ 
+attempts
+ 
+must
+ 
+be
+ 
+blocked
+ 
+and
+ 
+logged.
+  
+3.3   Availability  and  Reliability  NFR-06   The  system  must  maintain  at  least  99%  uptime  during  the  university  active  academic  calendar,  
+excluding
+ 
+pre-announced
+ 
+maintenance
+ 
+windows.
+ NFR-07   A  complete  backup  of  the  entire  database  must  be  created  automatically  every  day  so  that  no  data  is  
+permanently
+ 
+lost
+ 
+in
+ 
+case
+ 
+of
+ 
+failure.
+  
+3.4   Usability  and  Compatibility  NFR-08   The  interface  must  be  clean  and  simple  enough  that  a  student  or  teacher  with  no  technical  
+background
+ 
+can
+ 
+learn
+ 
+to
+ 
+use
+ 
+it
+ 
+within
+ 
+15
+ 
+minutes.
+ NFR-09   The  system  must  work  correctly  on  all  major  modern  browsers  including  Chrome,  Firefox,  Safari  and  
+Edge,
+ 
+and
+ 
+must
+ 
+also
+ 
+be
+ 
+usable
+ 
+on
+ 
+mobile
+ 
+screens.
+ 
+ 
+3.5   Maintainability  and  Scalability  NFR-10   The  system  must  be  built  using  a  modular  architecture  so  that  individual  features  can  be  updated  or  
+new
+ 
+ones
+ 
+added
+ 
+without
+ 
+affecting
+ 
+the
+ 
+rest
+ 
+of
+ 
+the
+ 
+system.
+ NFR-11   The  system  must  be  designed  to  scale  so  it  can  handle  more  users,  more  trips  and  more  data  as  the  
+university
+ 
+needs
+ 
+grow
+ 
+over
+ 
+time.
+  
+3.6   Data  Privacy  and  Compliance  NFR-12   All  personal  data  stored  in  the  system  including  student  profiles,  payment  information  and  uploaded  
+documents
+ 
+must
+ 
+be
+ 
+handled
+ 
+in
+ 
+compliance
+ 
+with
+ 
+applicable
+ 
+data
+ 
+protection
+ 
+laws
+ 
+and
+ 
+the
+ 
+university
+ 
+privacy
+ 
+policy.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+04   Use  Case  Diagram  
+ 
+  
+4.1   Actors  Teacher   proposes  trips,  edits  and  cancels  them,  approves  student  registrations,  posts  announcements  and  
+submits
+ 
+post-trip
+ 
+reports.
+ Student   browses  available  trips,  submits  registration  requests,  uploads  documents,  views  fees  and  submits  
+feedback.
+ Admin   approves  trips,  assigns  vehicles  and  drivers,  manages  budgets,  monitors  active  trips  and  generates  
+system
+ 
+reports.
+ HOD   reviews  trip  proposals  from  their  department  and  either  approves  or  rejects  them  with  comments.  Driver   views  their  assigned  trip  schedule,  checks  the  passenger  manifest  and  logs  departure  and  return  times.  Finance  Department   views  and  downloads  financial  reports  and  reviews  budget  records  linked  to  completed  
+trips.
+ 
+
+ 
+ 
+ 
+4.2   Key  Use  Case  Descriptions   UC  #  
+Use  Case  Name  
+Description  Actors  
+Main  Flow  Alternate  Flow  
+Special  Requirement  
+Pre-condition  UC-01  
+Register  Account  
+New  user  registers  with  name,  university  email,  password  and  role.  System  validates  and  creates  account.  
+User  User  fills  form  →  system  validates  →  account  created  →  redirected  to  login.  
+Email  already  exists  →  user  prompted  to  login.  
+Password  strength  validation.  
+User  is  not  registered.  
+UC-02  
+Login  and  Logout  
+Registered  user  logs  in  and  out  of  system.  
+User  User  enters  credentials  →  system  verifies  →  dashboard  displayed  →  user  logs  out.  
+Incorrect  credentials  →  error  message  displayed.  
+Secure  session  management.  
+User  account  exists.  
+UC-03  
+Propose  Trip  Teacher  submits  trip  proposal  for  approval.  
+Teacher  
+Teacher  enters  trip  details  →  system  saves  proposal  →  sends  to  HOD  for  approval.  
+Missing  or  invalid  fields  →  submission  blocked.  
+Validation  of  required  fields.  
+Teacher  is  logged  in.  
+UC-04  
+Edit  /  Cancel  Trip  
+Teacher  edits  or  cancels  an  upcoming  trip.  
+Teacher  
+Teacher  selects  trip  →  edits  details  or  cancels  →  system  updates  and  notifies  students.  
+Editing/canceling  not  allowed  after  trip  begins.  
+Notification  to  registered  students.  
+Trip  exists  and  has  not  started.  UC-05  
+Create  a  New  Trip  
+Teacher  creates  a  new  trip  entry.  
+Teacher  
+Teacher  enters  destination,  dates,  cost,  seats  →  system  validates  →  trip  saved  as  Upcoming.  
+Invalid  date  or  seat  count  →  validation  error.  
+Data  validation  for  trip  details.  
+Teacher  logged  in.  
+UC-06  
+Submit  Post-Trip  Report  
+Teacher  submits  report  after  trip  completion.  
+Teacher  
+Teacher  opens  trip  →  enters  summary  and  outcomes  →  system  saves  report.  
+Report  not  submitted  →  trip  cannot  be  archived.  
+Mandatory  reporting.  
+Trip  must  be  completed.  
+UC-07  
+Post  Announcement  
+Teacher  posts  announcement  for  a  trip.  
+Teacher  
+Teacher  writes  announcement  →  system  saves  →  students  notified.  
+None  significant.  
+Notification  sent  to  all  registered  students.  
+Teacher  logged  in  and  trip  exists.  UC-08  
+Register  for  a  Trip  
+Student  registers  for  available  trip.  
+Student  
+Student  selects  trip  →  uploads  documents  →  system  creates  pending  registration.  
+Trip  full  or  already  registered  →  registration  denied.  
+Seat  availability  check.  
+Student  logged  in.  
+UC-09  
+Review  and  Approve  Registration  
+Teacher  reviews  student  registrations.  
+Teacher  
+Teacher  checks  details  →  approves/rejects  →  system  updates  status  and  notifies  student.  
+Registration  rejected  with  comment.  
+Document  review  support.  
+Pending  registrations  exist.  
+UC-10  
+Upload  Documents  
+Student  uploads  required  documents.  
+Student  
+Student  uploads  file  →  system  validates  format  and  size  →  file  stored.  
+Invalid  file  type  or  size  →  rejected.  
+Only  PDF/image  allowed.  
+Student  registering  for  trip.  
+UC-11  
+View  Trip  Fees  
+Student  views  trip  fee  details  and  payment  status.  
+Student  
+Student  opens  fees  section  →  system  shows  total  fee,  deadline,  and  status.  
+None  significant.  
+Payment  updated  offline  by  admin.  
+Student  registered  for  trip.  
+UC-12  
+Submit  Feedback  
+Student  submits  feedback  after  trip  completion.  
+Student  
+Student  opens  feedback  form  →  submits  rating  and  comments  →  system  stores  feedback.  
+Feedback  already  submitted  →  second  submission  blocked.  
+One  feedback  per  student  per  trip.  
+Trip  status  =  Completed.  
+UC-13  
+Approve  Trip  (HOD)  
+HOD  reviews  teacher  trip  proposal.  
+HOD  HOD  reviews  proposal  →  approves  or  rejects  →  teacher  notified.  
+Rejected  with  comment.  
+Must  be  approved  before  admin  review.  
+Trip  proposal  submitted.  
+UC-14  
+Approve  Trip  (Admin)  
+Admin  gives  final  approval  for  trip.  
+Admin  
+Admin  reviews  proposal  →  approves  →  trip  becomes  Upcoming  and  visible  to  students.  
+Admin  rejects  proposal  with  comment.  
+Final  institutional  approval  required.  
+HOD  approval  completed.  UC-15  
+Generate  Reports  
+Authorized  users  generate  trip  related  reports.  
+Teacher ,  Admin,  Finance  Staff  
+User  selects  report  type  →  applies  filters  →  system  generates  report  →  export  CSV/PDF.  
+None  significant.  
+Export  functionality.  
+User  logged  in  with  permission.  
+UC-16  
+Monitor  Active  Trips  
+Admin  monitors  trips  currently  in  progress.  
+Admin  
+Admin  views  active  trip  panel  →  checks  trip  details  →  opens  specific  trip  info  if  needed.  
+None  significant.  
+Real-time  monitoring  dashboard.  
+Trip  status  =  Ongoing.  
+UC-17  
+View  Trip  Listings  
+Users  view  list  of  trips  grouped  by  status.  
+All  Users  
+User  opens  listings  →  system  shows  Upcoming/Ongoing/Completed  trips.  
+None  significant.  
+Role-based  actions  visible.  
+User  logged  in.  
+UC-18  
+Send  Notifications  
+System  sends  notifications  for  important  events.  
+System  
+Event  occurs  →  notification  generated  →  sent  via  in-app,  email,  SMS.  
+None  significant.  
+Multi-channel  notifications.  
+Trigger  event  occurs.  
+UC-19  
+View  Trip  Schedule  
+Driver  views  assigned  trip  schedule.  
+Driver  Driver  logs  in  →  sees  assigned  trips  →  views  passenger  list.  
+None  significant.  
+Includes  departure/return  logging.  
+Driver  assigned  to  trip.  UC-20  
+Log  Departure  /  Return  
+Driver  logs  trip  departure  and  return  times.  
+Driver  Driver  taps  Log  Departure  →  system  records  time  →  later  logs  return  time.  
+None  significant.  
+Timestamp  recording  in  TripAssignment.  
+Driver  assigned  to  trip.  
+UC-21  
+Manage  User  Accounts  
+Admin  manages  user  accounts.  
+Admin  
+Admin  searches  users  →  activate/deactivate/update  role/delete  account.  
+None  significant.  
+Audit  logging  of  account  changes.  
+Admin  logged  in.  
+UC-22  
+Assign  Vehicle  &  Driver  
+Admin  assigns  logistics  to  
+Admin  
+Admin  selects  vehicle  and  driver  →  system  creates  
+Vehicle/driver  unavailable  →  
+Conflict  detection.  
+Trip  approved.  
+approved  trip.  
+assignment  →  driver  notified.  
+conflict  message.  UC-23  
+Review  Budget  
+Finance/Admin  reviews  trip  budget.  
+Admin,  Finance  Staff  
+Reviewer  compares  estimated  vs  actual  costs  →  checks  expenses  →  flags  discrepancies.  
+None  significant.  
+Budget  verification  before  archive.  
+Trip  completed  and  expenses  recorded.   
+05   Class  Diagram  
+ 
+   
+5.1   Key  Classes  User   holds  login  credentials  and  role  for  every  person  in  the  system.  All  role  classes  extend  it.  TripProposal   stores  destination,  dates,  seat  count,  budget  and  status  of  every  trip.  Registration   links  a  Student  to  a  TripProposal  and  tracks  approval,  document  verification  and  payment.  ApprovalWorkflow   records  each  review  step  by  HOD  or  Admin,  capturing  their  decision  and  comments.  TripAssignment   links  an  approved  trip  to  its  Vehicle  and  Driver,  and  stores  departure  and  return  times.  Budget   tracks  estimated  cost  from  the  proposal  against  actual  cost  after  the  trip  ends.  Document   stores  files  uploaded  by  students  during  registration  with  a  verification  status.  Notification   is  created  for  every  event  that  needs  to  inform  a  user,  recording  message,  recipient,  channel  and  
+read
+ 
+status.
+ 

@@ -1,0 +1,74 @@
+
+
+
+Trip Management System
+Software Design & Analysis
+
+TASK 2
+UML Design Diagrams
+
+
+Section B
+Ibrahim Fakhir – 24P-0600
+Talha Shahid – 24P-0646  
+
+01  Class Diagram
+Overview
+class diagram captures all major domain classes, their attributes, methods, and relationships in the trip management system. It provides the structural blueprint on which all subsequent diagrams are mapped.
+
+
+
+Classes
+
+02  Sequence Diagram
+Trip Proposal & Approval (UC-03, UC-13, UC-14)
+sequence diagram below models the multi-step interaction between a Teacher, the System, HOD, Admin, the TripProposal entity, and the Notification Service during the trip creation and approval process. It directly maps to the ApprovalWorkflow class and the setStatus() method on TripProposal.
+
+
+
+
+Message Flow Description
+diagram Mapping
+Teacher → TripProposal: proposeTrip() maps to TripProposal.create()
+ApprovalWorkflow class captures the HOD and Admin review steps
+TripProposal.status transitions through DRAFT → PENDING_HOD → PENDING_ADMIN → UPCOMING
+Notification class is instantiated at each communication step with the appropriate channel (email/SMS/in-app)
+
+03  Activity Diagram
+Student Trip Registration (UC-08, UC-09, UC-10)
+The activity diagram models the complete workflow from a student browsing trips through to final approval or rejection of their registration. It captures decision points (seat availability, document validation), parallel actions, and both the student and system/teacher perspectives.
+
+
+
+
+
+
+
+Activity Flow
+Diagram Mapping
+TripProposal.maxSeats used in the 'Seats Available?' decision gate
+Registration.submit(), Registration.approve(), Registration.reject() map to the corresponding activity actions
+Document.upload() and Document.verify() map to document upload and validation activities
+Notification.send() is invoked at confirmation and decision notification steps
+
+04  State Machine Diagram
+Trip Proposal
+The state machine diagram models all possible states of a TripProposal object from creation to archiving. It captures 9 distinct states (exceeding the minimum of 4) with well-defined transitions, guard conditions, and triggers. This diagram maps directly to the TripProposal.status attribute in the class diagram.
+
+
+
+States Description
+Transitions
+
+
+
+
+
+
+Diagram Mapping
+TripProposal.status: TripStatus directly reflects all 9 states defined here
+TripProposal.cancel(), TripProposal.archive(), TripProposal.edit() are transition actions
+ApprovalWorkflow.decision maps to T2, T3, T5, T6 transitions
+TripAssignment is created upon entering UPCOMING state (T6)
+Budget.compare() is invoked during COMPLETED → archive transition
+Notification.send() is triggered on every state-changing transition
